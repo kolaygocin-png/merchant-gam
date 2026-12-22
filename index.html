@@ -20,7 +20,6 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
         }
 
         .toolbar {
@@ -40,12 +39,7 @@
             font-size: 12px;
         }
 
-        .toolbar-group {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+        .toolbar-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
         .tool-btn {
             background: #5d4037;
@@ -57,17 +51,13 @@
             cursor: pointer;
             font-weight: bold;
         }
-        .tool-btn.active, .tool-btn:hover {
-            background: #f57f17;
-            color: #2b1a16;
-        }
+        .tool-btn.active, .tool-btn:hover { background: #f57f17; color: #2b1a16; }
 
         .stage {
             width: 100%;
             max-width: 960px;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
             transform-origin: top center;
             transition: transform 0.2s ease;
         }
@@ -86,28 +76,10 @@
             position: relative;
         }
 
-        /* Режим широкого экрана / проектора */
-        body.projector-mode .game-window {
-            width: 100%;
-            max-width: 940px;
-            min-height: 680px;
-        }
-
-        body.projector-mode .screen.active-screen {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 14px;
-            align-content: start;
-        }
-
-        body.projector-mode .ledger-title,
-        body.projector-mode .screen-wide {
-            grid-column: 1 / -1;
-        }
-
-        body.projector-mode .map-container {
-            height: 460px;
-        }
+        body.projector-mode .game-window { width: 100%; max-width: 940px; min-height: 680px; }
+        body.projector-mode .screen.active-screen { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-content: start; }
+        body.projector-mode .ledger-title, body.projector-mode .screen-wide { grid-column: 1 / -1; }
+        body.projector-mode .map-container { height: 460px; }
 
         .header {
             background: #b71c1c;
@@ -115,22 +87,9 @@
             padding: 12px 15px;
             text-align: center;
             border-bottom: 4px solid #f57f17;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
-
-        .header h1 {
-            margin: 0;
-            font-size: 20px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            text-shadow: 2px 2px #5d0000;
-        }
-
-        .header-sub {
-            font-size: 11px;
-            opacity: 0.92;
-            margin-top: 2px;
-        }
+        .header h1 { margin: 0; font-size: 20px; letter-spacing: 1px; text-transform: uppercase; text-shadow: 2px 2px #5d0000; }
+        .header-sub { font-size: 11px; opacity: 0.92; margin-top: 2px; }
 
         .stats-bar {
             background: #f57f17;
@@ -144,17 +103,8 @@
             color: #fff;
         }
 
-        .screen {
-            display: none;
-            flex: 1;
-            padding: 14px;
-            overflow-y: auto;
-        }
-
-        .screen.active-screen {
-            display: flex;
-            flex-direction: column;
-        }
+        .screen { display: none; flex: 1; padding: 14px; overflow-y: auto; }
+        .screen.active-screen { display: flex; flex-direction: column; }
 
         .ledger-title {
             text-align: center;
@@ -185,23 +135,9 @@
         }
         .toast.show { opacity: 1; }
 
-        .market-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 10px;
-        }
-        .market-table th {
-            background: #efebe9;
-            padding: 6px 4px;
-            font-size: 11px;
-            text-align: left;
-            border-bottom: 2px solid #8d6e63;
-        }
-        .market-table td {
-            padding: 8px 4px;
-            font-size: 13px;
-            border-bottom: 1px solid #e0d4c3;
-        }
+        .market-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        .market-table th { background: #efebe9; padding: 6px 4px; font-size: 11px; text-align: left; border-bottom: 2px solid #8d6e63; }
+        .market-table td { padding: 8px 4px; font-size: 13px; border-bottom: 1px solid #e0d4c3; }
 
         .trend-up { color: #2e7d32; font-weight: bold; font-size: 11px; }
         .trend-down { color: #c62828; font-weight: bold; font-size: 11px; }
@@ -219,10 +155,9 @@
             font-weight: bold;
         }
         .btn-sell { background: #f57f17; }
-        .btn-trade:active { transform: scale(0.95); }
         .btn-trade:disabled { background: #ccc; cursor: not-allowed; }
 
-        .event-box, .cargo-box {
+        .event-box, .cargo-box, .profile-box {
             background: #fff8e1;
             border-left: 4px solid #f57f17;
             padding: 9px 10px;
@@ -230,9 +165,18 @@
             border-radius: 4px;
             margin-bottom: 10px;
         }
-        .cargo-box {
-            background: #efebe9;
-            border-left-color: #8d6e63;
+        .cargo-box { background: #efebe9; border-left-color: #8d6e63; }
+        .profile-box { background: #fdf6ec; border-left-color: #2e7d32; }
+
+        .input-field {
+            width: 100%;
+            padding: 7px 9px;
+            border: 1px solid #a1887f;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 4px;
+            margin-bottom: 7px;
+            background: #fff;
         }
 
         .map-container {
@@ -258,10 +202,36 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.35);
             cursor: pointer;
             border: 2px solid #f57f17;
+            z-index: 4;
         }
-        .city-node.current {
-            background: #2e7d32;
-            border-color: #fff;
+        .city-node.current { background: #2e7d32; border-color: #fff; }
+
+        .map-building {
+            position: absolute;
+            background: #fff8e1;
+            color: #3e2723;
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            padding: 3px 7px;
+            font-size: 11px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            cursor: pointer;
+            z-index: 5;
+            white-space: nowrap;
+            transition: transform 0.15s;
+        }
+        .map-building:hover {
+            transform: scale(1.08);
+            background: #f1f8e9;
+        }
+        .map-legend {
+            margin-top: 8px;
+            font-size: 12px;
+            background: #efebe9;
+            border-left: 4px solid #2e7d32;
+            padding: 8px 10px;
+            border-radius: 4px;
         }
 
         .build-card, .dynasty-card {
@@ -272,11 +242,7 @@
             padding: 10px;
             margin-bottom: 10px;
         }
-        .dynasty-card.selected {
-            border-left-color: #2e7d32;
-            background: #f1f8e9;
-            border-color: #2e7d32;
-        }
+        .dynasty-card.selected { border-left-color: #2e7d32; background: #f1f8e9; border-color: #2e7d32; }
         .build-card h3, .dynasty-card h3 { margin: 0 0 4px 0; font-size: 14px; }
         .build-card p, .dynasty-card p { margin: 0 0 8px 0; font-size: 12px; color: #5d4037; }
         .build-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: bold; }
@@ -288,12 +254,7 @@
             border-bottom: 1px solid #e0d4c3;
             font-size: 13px;
         }
-        .rank-row.me {
-            background: #fff8e1;
-            font-weight: bold;
-            border: 2px solid #f57f17;
-            border-radius: 4px;
-        }
+        .rank-row.me { background: #fff8e1; font-weight: bold; border: 2px solid #f57f17; border-radius: 4px; }
 
         .btn-primary {
             background: #b71c1c;
@@ -308,12 +269,7 @@
             width: 100%;
         }
 
-        .nav-bar {
-            background: #3e2723;
-            display: flex;
-            height: 60px;
-            border-top: 3px solid #f57f17;
-        }
+        .nav-bar { background: #3e2723; display: flex; height: 60px; border-top: 3px solid #f57f17; }
         .nav-item {
             flex: 1;
             color: #d7ccc8;
@@ -326,11 +282,7 @@
             background: transparent;
             border: none;
         }
-        .nav-item.active {
-            color: #f57f17;
-            background: rgba(255,255,255,0.05);
-            font-weight: bold;
-        }
+        .nav-item.active { color: #f57f17; background: rgba(255,255,255,0.05); font-weight: bold; }
         .nav-icon { font-size: 18px; margin-bottom: 2px; }
     </style>
 </head>
@@ -353,11 +305,11 @@
         <div class="game-window">
             <div class="header">
                 <h1>Купец-Молодец</h1>
-                <div class="header-sub" id="city-turn-label">г. Нижний Новгород • Ход 1 / 12 • Династия: Морозовы</div>
+                <div class="header-sub" id="city-turn-label">г. Нижний Новгород • Ход 1 / 12 • Морозовы</div>
             </div>
 
             <div class="stats-bar">
-                <span id="player-capital">🪙 450 руб.</span>
+                <span id="player-capital">🪙 540 руб.</span>
                 <span id="player-rep">🤝 Реп: 10</span>
                 <span id="player-guild">🏆 III гильдия</span>
             </div>
@@ -370,12 +322,7 @@
                 <div>
                     <table class="market-table">
                         <thead>
-                            <tr>
-                                <th>Товар</th>
-                                <th>Цена</th>
-                                <th>Тренд</th>
-                                <th>Сделка</th>
-                            </tr>
+                            <tr><th>Товар</th><th>Цена</th><th>Тренд</th><th>Сделка</th></tr>
                         </thead>
                         <tbody id="market-body"></tbody>
                     </table>
@@ -383,6 +330,12 @@
                 <div>
                     <div class="event-box" id="event-box"></div>
                     <div class="cargo-box" id="cargo-box"></div>
+                    <div class="profile-box">
+                        <strong>🪪 Профиль участника:</strong>
+                        <input id="nick-input" class="input-field" placeholder="Ник или имя (например, Коля)" maxlength="24">
+                        <input id="school-input" class="input-field" placeholder="Школа и класс (например, Голубинская СОШ, 10А)" maxlength="45">
+                        <button class="btn-trade" style="width:100%; padding:7px;" onclick="saveProfile()">Сохранить ник и школу</button>
+                    </div>
                 </div>
             </div>
 
@@ -393,13 +346,19 @@
                     <div class="city-node" id="node-Кострома" style="top: 14%; left: 72%;" onclick="travelTo('Кострома')">📍 Кострома</div>
                     <div class="city-node" id="node-Москва" style="top: 48%; left: 18%;" onclick="travelTo('Москва')">📍 Москва</div>
                     <div class="city-node current" id="node-Нижний Новгород" style="top: 54%; left: 74%;" onclick="travelTo('Нижний Новгород')">📍 Н. Новгород</div>
+                    <div id="map-buildings-layer"></div>
                 </div>
-                <div class="cargo-box">
-                    <strong>Маршрут:</strong> проезд обоза — 25 руб. За каждый ход начисляется доход от артели и мануфактур, а цены на рынках меняются.
+                <div>
+                    <div class="map-legend" id="map-legend">
+                        <strong>Построено на карте:</strong> пока нет построек. Откройте вкладку «Развитие»!
+                    </div>
+                    <div class="cargo-box" style="margin-top: 8px;">
+                        <strong>Маршрут:</strong> проезд обоза — 25 руб. За каждый ход начисляется доход от артели и мануфактур.
+                    </div>
                 </div>
             </div>
 
-            <!-- ЭКРАН 3: РАЗВИТИЕ И ДИНАСТИЯ -->
+            <!-- ЭКРАН 3: РАЗВИТИЕ -->
             <div id="screen-build" class="screen">
                 <div class="ledger-title">🏗️ Династия, Артель и Развитие</div>
                 <div id="dynasty-list"></div>
@@ -409,7 +368,7 @@
             <!-- ЭКРАН 4: РЕЙТИНГ -->
             <div id="screen-rank" class="screen">
                 <div class="ledger-title">👥 Купеческий рейтинг</div>
-                <div id="rank-list"></div>
+                <div id="rank-list" class="screen-wide"></div>
                 <div class="screen-wide">
                     <button class="btn-primary" onclick="copyReport()">📋 Скопировать отчёт партии</button>
                     <button class="btn-primary" style="background:#5d4037;" onclick="resetGame()">🔄 Начать новую партию</button>
@@ -417,22 +376,10 @@
             </div>
 
             <div class="nav-bar">
-                <button class="nav-item active" onclick="switchScreen('market', this)">
-                    <span class="nav-icon">⚖️</span>
-                    <span>Ярмарка</span>
-                </button>
-                <button class="nav-item" onclick="switchScreen('map', this)">
-                    <span class="nav-icon">🗺️</span>
-                    <span>Карта</span>
-                </button>
-                <button class="nav-item" onclick="switchScreen('build', this)">
-                    <span class="nav-icon">🏗️</span>
-                    <span>Развитие</span>
-                </button>
-                <button class="nav-item" onclick="switchScreen('rank', this)">
-                    <span class="nav-icon">👥</span>
-                    <span>Рейтинг</span>
-                </button>
+                <button class="nav-item active" onclick="switchScreen('market', this)"><span class="nav-icon">⚖️</span><span>Ярмарка</span></button>
+                <button class="nav-item" onclick="switchScreen('map', this)"><span class="nav-icon">🗺️</span><span>Карта</span></button>
+                <button class="nav-item" onclick="switchScreen('build', this)"><span class="nav-icon">🏗️</span><span>Развитие</span></button>
+                <button class="nav-item" onclick="switchScreen('rank', this)"><span class="nav-icon">👥</span><span>Рейтинг</span></button>
             </div>
         </div>
     </div>
@@ -443,30 +390,9 @@
         const TRAVEL_COST = 25;
 
         const DYNASTIES = {
-            morozov: {
-                id: 'morozov',
-                name: 'Морозовы',
-                desc: 'Текстиль и деловая хватка: старт 540 ₽, репутация 10, +10 ₽ за каждый переезд.',
-                capital: 540,
-                rep: 10,
-                moveBonus: 10
-            },
-            tretyakov: {
-                id: 'tretyakov',
-                name: 'Третьяковы',
-                desc: 'Меценатство и доверие: старт 450 ₽, репутация 25, ×1.2 к очкам за репутацию.',
-                capital: 450,
-                rep: 25,
-                moveBonus: 0
-            },
-            mamontov: {
-                id: 'mamontov',
-                name: 'Мамонтовы',
-                desc: 'Баланс и созидание: старт 490 ₽, репутация 18, скидка 20 ₽ на постройки.',
-                capital: 490,
-                rep: 18,
-                moveBonus: 5
-            }
+            morozov: { id: 'morozov', name: 'Морозовы', desc: 'Старт 540 ₽, репутация 10, +10 ₽ за каждый переезд.', capital: 540, rep: 10, moveBonus: 10 },
+            tretyakov: { id: 'tretyakov', name: 'Третьяковы', desc: 'Старт 450 ₽, репутация 25, ×1.2 к очкам за репутацию.', capital: 450, rep: 25, moveBonus: 0 },
+            mamontov: { id: 'mamontov', name: 'Мамонтовы', desc: 'Старт 490 ₽, репутация 18, скидка 20 ₽ на постройки.', capital: 490, rep: 18, moveBonus: 5 }
         };
 
         const GOODS = [
@@ -485,11 +411,16 @@
         ];
 
         const UPGRADES = [
-            { id: 'artel', name: 'Купеческая артель', desc: 'Общая касса и взаимовыручка. +30 ₽/ход и +5 реп.', cost: 180, income: 30, rep: 5 },
-            { id: 'school', name: 'Школа для рабочих', desc: 'Просвещение и забота о людях. +15 репутации.', cost: 150, income: 0, rep: 15 },
-            { id: 'mill', name: 'Ткацкая мануфактура', desc: 'Стабильный доход каждый ход. +55 ₽/ход.', cost: 280, income: 55, rep: 4 },
-            { id: 'hospital', name: 'Больница при заводе', desc: 'Высокое доверие общества. +25 репутации.', cost: 240, income: 0, rep: 25 }
+            { id: 'artel',    name: 'Купеческая артель',   short: 'Артель',      icon: '🤝', city: 'Нижний Новгород', top: '63%', left: '68%', desc: 'Общая касса и взаимовыручка. +30 ₽/ход и +5 реп.', cost: 180, income: 30, rep: 5 },
+            { id: 'school',   name: 'Школа для рабочих',   short: 'Школа',       icon: '🏫', city: 'Москва',          top: '57%', left: '14%', desc: 'Просвещение и забота о людях. +15 репутации.',      cost: 150, income: 0,  rep: 15 },
+            { id: 'mill',     name: 'Ткацкая мануфактура', short: 'Мануфактура', icon: '🏭', city: 'Кострома',        top: '23%', left: '64%', desc: 'Стабильный доход каждый ход. +55 ₽/ход.',           cost: 280, income: 55, rep: 4 },
+            { id: 'hospital', name: 'Больница при заводе', short: 'Больница',    icon: '🏥', city: 'Москва',          top: '39%', left: '12%', desc: 'Высокое доверие общества. +25 репутации.',          cost: 240, income: 0,  rep: 25 }
         ];
+
+        let profile = {
+            nick: localStorage.getItem('kupec_nick') || 'Гость',
+            school: localStorage.getItem('kupec_school') || 'Школа не указана'
+        };
 
         let zoom = 1;
         let state = createState('morozov');
@@ -510,48 +441,15 @@
             };
         }
 
-        function setLayoutMode(mode) {
-            const isProjector = mode === 'projector';
-            document.body.classList.toggle('projector-mode', isProjector);
-            document.getElementById('btn-mode-mobile').classList.toggle('active', !isProjector);
-            document.getElementById('btn-mode-projector').classList.toggle('active', isProjector);
-        }
-
-        function changeZoom(delta) {
-            zoom = Math.min(1.3, Math.max(0.8, Number((zoom + delta).toFixed(2))));
-            document.getElementById('stage').style.transform = `scale(${zoom})`;
-            document.getElementById('zoom-label').innerText = `${Math.round(zoom * 100)}%`;
-        }
-
-        function showToast(text) {
-            const t = document.getElementById('toast');
-            t.innerText = text;
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2200);
-        }
-
-        function getTotalCargo() {
-            return Object.values(state.cargo).reduce((a, b) => a + b, 0);
-        }
-
-        function getCargoValue() {
-            return GOODS.reduce((sum, g) => sum + state.cargo[g.id] * (state.prices[g.id] || g.base), 0);
-        }
-
-        function getTotalScore() {
-            const repMult = state.dynastyId === 'tretyakov' ? 18 : 15;
-            return Math.round(state.capital + getCargoValue() + state.reputation * repMult);
-        }
-
-        function getGuildName() {
-            const score = getTotalScore();
-            if (score >= 1200) return '🏆 I гильдия';
-            if (score >= 750) return '🏆 II гильдия';
-            return '🏆 III гильдия';
-        }
-
-        function getUpgradeCost(u) {
-            return state.dynastyId === 'mamontov' ? Math.max(50, u.cost - 20) : u.cost;
+        function saveProfile() {
+            const n = document.getElementById('nick-input').value.trim();
+            const s = document.getElementById('school-input').value.trim();
+            profile.nick = n || 'Гость';
+            profile.school = s || 'Школа не указана';
+            localStorage.setItem('kupec_nick', profile.nick);
+            localStorage.setItem('kupec_school', profile.school);
+            showToast(`Сохранён профиль: ${profile.nick} (${profile.school})`);
+            renderAll();
         }
 
         function rollMarket() {
@@ -563,17 +461,38 @@
                     (state.city === 'Москва' && g.id === 'fur') ? 1.2 :
                     (state.city === 'Нижний Новгород' && g.id === 'honey') ? 0.88 : 1;
                 const randomFactor = 0.85 + Math.random() * 0.35;
-                const evMod = ev.mod[g.id] || 1;
+                const evMod = (ev.mod && ev.mod[g.id]) || 1;
                 const newPrice = Math.max(5, Math.round(g.base * cityBonus * randomFactor * evMod));
                 state.prices[g.id] = newPrice;
                 state.trends[g.id] = Math.round(((newPrice - g.base) / g.base) * 100);
             });
         }
 
+        function getTotalCargo() { return Object.values(state.cargo).reduce((a, b) => a + b, 0); }
+        function getCargoValue() { return GOODS.reduce((sum, g) => sum + state.cargo[g.id] * (state.prices[g.id] || g.base), 0); }
+        function getTotalScore() {
+            const repMult = state.dynastyId === 'tretyakov' ? 18 : 15;
+            return Math.round(state.capital + getCargoValue() + state.reputation * repMult);
+        }
+        function getGuildName() {
+            const s = getTotalScore();
+            if (s >= 1200) return '🏆 I гильдия';
+            if (s >= 750) return '🏆 II гильдия';
+            return '🏆 III гильдия';
+        }
+        function getUpgradeCost(u) { return state.dynastyId === 'mamontov' ? Math.max(50, u.cost - 20) : u.cost; }
+
+        function showToast(text) {
+            const t = document.getElementById('toast');
+            t.innerText = text;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
         function renderAll() {
             const d = DYNASTIES[state.dynastyId];
             document.getElementById('city-turn-label').innerText =
-                `г. ${state.city} • Ход ${state.turn} / ${MAX_TURNS} • Династия: ${d.name}`;
+                `${profile.nick} • ${profile.school} • г. ${state.city} • Ход ${state.turn}/${MAX_TURNS}`;
             document.getElementById('player-capital').innerText = `🪙 ${state.capital} руб.`;
             document.getElementById('player-rep').innerText = `🤝 Реп: ${state.reputation}`;
             document.getElementById('player-guild').innerText = getGuildName();
@@ -596,7 +515,6 @@
                 const qty = state.cargo[g.id];
                 const canBuy = state.capital >= price && getTotalCargo() < MAX_CARGO;
                 const canSell = qty > 0;
-
                 body.innerHTML += `
                     <tr>
                         <td>${g.name}</td>
@@ -606,19 +524,13 @@
                             <button class="btn-trade" ${canBuy ? '' : 'disabled'} onclick="buyItem('${g.id}')">+1</button>
                             <button class="btn-trade btn-sell" ${canSell ? '' : 'disabled'} onclick="sellItem('${g.id}')">-1 (${qty})</button>
                         </td>
-                    </tr>
-                `;
+                    </tr>`;
             });
 
-            const total = getTotalCargo();
-            const itemsList = GOODS.filter(g => state.cargo[g.id] > 0)
-                .map(g => `${g.name}: ${state.cargo[g.id]}`).join(', ');
-            document.getElementById('cargo-box').innerHTML =
-                `<strong>🧺 Обоз (${total} / ${MAX_CARGO} шт.):</strong> ${itemsList || 'пусто.'}`;
+            const itemsList = GOODS.filter(g => state.cargo[g.id] > 0).map(g => `${g.name}: ${state.cargo[g.id]}`).join(', ');
+            document.getElementById('cargo-box').innerHTML = `<strong>🧺 Обоз (${getTotalCargo()} / ${MAX_CARGO} шт.):</strong> ${itemsList || 'пусто.'}`;
 
-            // Династии
-            const dynList = document.getElementById('dynasty-list');
-            dynList.innerHTML = Object.values(DYNASTIES).map(item => `
+            document.getElementById('dynasty-list').innerHTML = Object.values(DYNASTIES).map(item => `
                 <div class="dynasty-card ${item.id === state.dynastyId ? 'selected' : ''}">
                     <h3>${item.id === state.dynastyId ? '✅ ' : ''}Династия ${item.name}</h3>
                     <p>${item.desc}</p>
@@ -628,34 +540,48 @@
                 </div>
             `).join('');
 
-            // Постройки
-            const buildList = document.getElementById('build-list');
-            buildList.innerHTML = '';
-            UPGRADES.forEach(u => {
+            document.getElementById('build-list').innerHTML = UPGRADES.map(u => {
                 const cost = getUpgradeCost(u);
                 const owned = state.ownedUpgrades.includes(u.id);
-                const canAfford = state.capital >= cost;
-                buildList.innerHTML += `
+                return `
                     <div class="build-card">
-                        <h3>${owned ? '✅ ' : ''}${u.name}</h3>
-                        <p>${u.desc}</p>
+                        <h3>${owned ? '✅ ' : ''}${u.icon} ${u.name}</h3>
+                        <p>${u.desc} <em>(${u.city})</em></p>
                         <div class="build-footer">
                             <span>Цена: ${cost} руб.</span>
-                            <button class="btn-trade" ${owned || !canAfford ? 'disabled' : ''} onclick="buyUpgrade('${u.id}')">
+                            <button class="btn-trade" ${owned || state.capital < cost ? 'disabled' : ''} onclick="buyUpgrade('${u.id}')">
                                 ${owned ? 'Построено' : 'Построить'}
                             </button>
                         </div>
-                    </div>
-                `;
-            });
+                    </div>`;
+            }).join('');
 
-            // Рейтинг
+            // Отрисовка построек на интерактивной карте
+            const layer = document.getElementById('map-buildings-layer');
+            const built = UPGRADES.filter(u => state.ownedUpgrades.includes(u.id));
+            layer.innerHTML = built.map(u => `
+                <div class="map-building"
+                     style="top:${u.top}; left:${u.left};"
+                     title="${u.name} (${u.city}) — ${u.desc}"
+                     onclick="showToast('${u.icon} ${u.name} (${u.city}): ${u.desc}')">
+                    ${u.icon} ${u.short}
+                </div>
+            `).join('');
+
+            const legend = document.getElementById('map-legend');
+            if (built.length === 0) {
+                legend.innerHTML = '<strong>Построено на карте:</strong> пока нет построек. Откройте вкладку «Развитие»!';
+            } else {
+                legend.innerHTML = '<strong>Построено на карте:</strong> ' +
+                    built.map(u => `${u.icon} ${u.short} (${u.city})`).join(' • ');
+            }
+
             const myScore = getTotalScore();
             const board = [
                 { name: 'С. Морозов (династия)', score: 1150, me: false },
                 { name: 'П. Третьяков (меценат)', score: 920, me: false },
                 { name: 'С. Мамонтов (меценат)', score: 740, me: false },
-                { name: `Вы (${d.name})`, score: myScore, me: true }
+                { name: `${profile.nick} • ${profile.school} (${d.name})`, score: myScore, me: true }
             ].sort((a, b) => b.score - a.score);
 
             document.getElementById('rank-list').innerHTML = board.map((p, idx) => `
@@ -664,42 +590,48 @@
                     <span>${p.score} очк.</span>
                 </div>
             `).join('') + `
-                <div class="cargo-box" style="margin-top:12px;">
+                <div class="cargo-box" style="margin-top:10px;">
                     <strong>Итог:</strong> капитал (${state.capital} ₽) + товар (${getCargoValue()} ₽) + репутация (${state.reputation}).
                 </div>
             `;
         }
 
+        function setLayoutMode(mode) {
+            const isP = mode === 'projector';
+            document.body.classList.toggle('projector-mode', isP);
+            document.getElementById('btn-mode-mobile').classList.toggle('active', !isP);
+            document.getElementById('btn-mode-projector').classList.toggle('active', isP);
+        }
+        function changeZoom(delta) {
+            zoom = Math.min(1.3, Math.max(0.8, Number((zoom + delta).toFixed(2))));
+            document.getElementById('stage').style.transform = `scale(${zoom})`;
+            document.getElementById('zoom-label').innerText = `${Math.round(zoom * 100)}%`;
+        }
         function switchScreen(screenId, targetButton) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
             document.getElementById('screen-' + screenId).classList.add('active-screen');
             document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
             targetButton.classList.add('active');
         }
-
-        function selectDynasty(dynastyId) {
-            state = createState(dynastyId);
+        function selectDynasty(id) {
+            state = createState(id);
             rollMarket();
-            showToast(`Новая партия за династию ${DYNASTIES[dynastyId].name}!`);
+            showToast(`Новая партия за ${DYNASTIES[id].name}!`);
             renderAll();
         }
-
         function buyItem(id) {
             const price = state.prices[id];
-            if (state.capital < price) return showToast('Не хватает капитала!');
-            if (getTotalCargo() >= MAX_CARGO) return showToast('Обоз полон!');
+            if (state.capital < price || getTotalCargo() >= MAX_CARGO) return;
             state.capital -= price;
             state.cargo[id]++;
             renderAll();
         }
-
         function sellItem(id) {
             if (state.cargo[id] <= 0) return;
             state.capital += state.prices[id];
             state.cargo[id]--;
             renderAll();
         }
-
         function buyUpgrade(id) {
             const u = UPGRADES.find(x => x.id === id);
             if (!u || state.ownedUpgrades.includes(id)) return;
@@ -708,48 +640,38 @@
             state.capital -= cost;
             state.reputation += u.rep;
             state.ownedUpgrades.push(id);
-            showToast(`Построено: ${u.name}!`);
+            showToast(`Построено: ${u.icon} ${u.name} (${u.city})!`);
             renderAll();
         }
-
         function travelTo(cityName) {
-            if (cityName === state.city) return showToast(`Вы уже в городе ${cityName}`);
-            if (state.turn >= MAX_TURNS) return showToast('Партия завершена! Смотрите вкладку «Рейтинг».');
-            if (state.capital < TRAVEL_COST) return showToast(`Нужно ${TRAVEL_COST} руб. на проезд обоза!`);
-
+            if (cityName === state.city) return showToast(`Вы уже в ${cityName}`);
+            if (state.turn >= MAX_TURNS) return showToast('Партия завершена! Смотрите «Рейтинг».');
+            if (state.capital < TRAVEL_COST) return showToast(`Нужно ${TRAVEL_COST} руб. на проезд!`);
             const d = DYNASTIES[state.dynastyId];
             state.capital -= TRAVEL_COST;
             state.city = cityName;
             state.turn++;
-
             let passive = d.moveBonus || 0;
             state.ownedUpgrades.forEach(uid => {
                 const u = UPGRADES.find(x => x.id === uid);
                 if (u) passive += u.income;
             });
             state.capital += passive;
-
             rollMarket();
-            showToast(`Прибыли в ${cityName}! Начислено: +${passive} ₽`);
+            showToast(`Прибыли в ${cityName}! +${passive} ₽`);
             renderAll();
             switchScreen('market', document.querySelectorAll('.nav-item')[0]);
         }
-
         function copyReport() {
             const d = DYNASTIES[state.dynastyId];
-            const text = `Купец-молодец: Великий путь | Династия: ${d.name} | Город: ${state.city} | Ход: ${state.turn}/${MAX_TURNS} | Капитал: ${state.capital} руб. | Репутация: ${state.reputation} | Очки: ${getTotalScore()} (${getGuildName()})`;
+            const text = `Купец-молодец | Ник: ${profile.nick} | Школа: ${profile.school} | Династия: ${d.name} | Ход: ${state.turn}/${MAX_TURNS} | Капитал: ${state.capital} руб. | Реп: ${state.reputation} | Очки: ${getTotalScore()}`;
             navigator.clipboard.writeText(text).then(() => showToast('Отчёт скопирован!')).catch(() => alert(text));
         }
+        function resetGame() { selectDynasty(state.dynastyId); }
 
-        function resetGame() {
-            selectDynasty(state.dynastyId);
-        }
-
-        if (window.innerWidth >= 820) {
-            setLayoutMode('projector');
-        } else {
-            setLayoutMode('mobile');
-        }
+        document.getElementById('nick-input').value = profile.nick !== 'Гость' ? profile.nick : '';
+        document.getElementById('school-input').value = profile.school !== 'Школа не указана' ? profile.school : '';
+        setLayoutMode(window.innerWidth >= 820 ? 'projector' : 'mobile');
         rollMarket();
         renderAll();
     </script>
