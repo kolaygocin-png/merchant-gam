@@ -2,8 +2,11 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Купец-молодец: Великий путь</title>
     <style>
+        * { box-sizing: border-box; }
+
         body {
             background-color: #f4eae1;
             background-image: radial-gradient(rgba(0,0,0,0.05) 15%, transparent 16%), radial-gradient(rgba(0,0,0,0.05) 15%, transparent 16%);
@@ -12,14 +15,66 @@
             font-family: 'Arial', sans-serif;
             color: #3e2723;
             margin: 0;
-            padding: 20px;
+            padding: 14px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .toolbar {
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: rgba(62, 39, 35, 0.92);
+            color: #fff;
+            border-radius: 6px;
+            border: 2px solid #f57f17;
+            font-size: 12px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            background: #5d4037;
+            color: #fff;
+            border: 1px solid #f57f17;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tool-btn.active, .tool-btn:hover {
+            background: #f57f17;
+            color: #2b1a16;
+        }
+
+        .stage {
+            width: 100%;
+            max-width: 960px;
             display: flex;
             justify-content: center;
+            align-items: flex-start;
+            transform-origin: top center;
+            transition: transform 0.2s ease;
         }
 
         .game-window {
-            width: 390px; /* Размер под стандартный экран смартфона в VK Mini Apps */
-            height: 800px;
+            width: 390px;
+            min-height: 780px;
             background: #fffdf9;
             border: 8px solid #8d6e63;
             border-image: repeating-linear-gradient(45deg, #a1887f, #a1887f 10px, #8d6e63 10px, #8d6e63 20px) 8;
@@ -31,11 +86,33 @@
             position: relative;
         }
 
-        /* Шапка в стиле нео-лубок */
+        /* Режим широкого экрана / проектора */
+        body.projector-mode .game-window {
+            width: 100%;
+            max-width: 940px;
+            min-height: 680px;
+        }
+
+        body.projector-mode .screen.active-screen {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 14px;
+            align-content: start;
+        }
+
+        body.projector-mode .ledger-title,
+        body.projector-mode .screen-wide {
+            grid-column: 1 / -1;
+        }
+
+        body.projector-mode .map-container {
+            height: 460px;
+        }
+
         .header {
             background: #b71c1c;
             color: #fff;
-            padding: 15px;
+            padding: 12px 15px;
             text-align: center;
             border-bottom: 4px solid #f57f17;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
@@ -49,25 +126,31 @@
             text-shadow: 2px 2px #5d0000;
         }
 
+        .header-sub {
+            font-size: 11px;
+            opacity: 0.92;
+            margin-top: 2px;
+        }
+
         .stats-bar {
             background: #f57f17;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
+            gap: 6px;
             padding: 6px 12px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: bold;
             color: #fff;
         }
 
-        /* Базовый класс для игровых экранов */
         .screen {
-            display: none; /* По умолчанию скрываем все экраны */
+            display: none;
             flex: 1;
-            padding: 15px;
+            padding: 14px;
             overflow-y: auto;
         }
 
-        /* Класс активного экрана, который сейчас видно */
         .screen.active-screen {
             display: flex;
             flex-direction: column;
@@ -75,102 +158,162 @@
 
         .ledger-title {
             text-align: center;
-            font-size: 16px;
+            font-size: 15px;
             border-bottom: 2px dashed #8d6e63;
-            padding-bottom: 8px;
-            margin-bottom: 15px;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
             font-weight: bold;
             text-transform: uppercase;
         }
 
-        /* Таблица товаров */
+        .toast {
+            position: absolute;
+            top: 98px;
+            left: 14px;
+            right: 14px;
+            background: #3e2723;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            text-align: center;
+            border: 2px solid #f57f17;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+        }
+        .toast.show { opacity: 1; }
+
         .market-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
         }
-
         .market-table th {
             background: #efebe9;
-            padding: 8px;
-            font-size: 12px;
+            padding: 6px 4px;
+            font-size: 11px;
             text-align: left;
             border-bottom: 2px solid #8d6e63;
         }
-
         .market-table td {
-            padding: 10px 8px;
-            font-size: 14px;
+            padding: 8px 4px;
+            font-size: 13px;
             border-bottom: 1px solid #e0d4c3;
         }
 
-        .trend-up { color: #2e7d32; font-weight: bold; }
-        .trend-down { color: #c62828; font-weight: bold; }
+        .trend-up { color: #2e7d32; font-weight: bold; font-size: 11px; }
+        .trend-down { color: #c62828; font-weight: bold; font-size: 11px; }
+        .trend-flat { color: #795548; font-weight: bold; font-size: 11px; }
 
-        /* Кнопка действия */
         .btn-trade {
             background: #2e7d32;
             color: white;
             border: none;
-            padding: 6px 12px;
+            padding: 5px 8px;
             border-radius: 4px;
-            font-size: 12px;
+            font-size: 11px;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-            transition: 0.2s;
+            margin-right: 2px;
+            font-weight: bold;
         }
+        .btn-sell { background: #f57f17; }
         .btn-trade:active { transform: scale(0.95); }
         .btn-trade:disabled { background: #ccc; cursor: not-allowed; }
 
-        /* ИНТЕГРАЦИЯ НОВОЙ КАРТЫ Gemini_Generated_Image_irzl64irzl64irzl.png */
+        .event-box, .cargo-box {
+            background: #fff8e1;
+            border-left: 4px solid #f57f17;
+            padding: 9px 10px;
+            font-size: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .cargo-box {
+            background: #efebe9;
+            border-left-color: #8d6e63;
+        }
+
         .map-container {
             width: 100%;
-            height: 550px; 
+            height: 450px;
             background-image: url('Gemini_Generated_Image_irzl64irzl64irzl.png');
             background-size: cover;
             background-position: center;
             border: 4px double #8d6e63;
             border-radius: 4px;
-            margin-top: 10px;
             position: relative;
             overflow: hidden;
         }
 
-        /* Интерактивные города на карте */
         .city-node {
             position: absolute;
             background: #b71c1c;
             color: white;
-            padding: 4px 8px;
+            padding: 5px 9px;
             border-radius: 12px;
             font-size: 11px;
             font-weight: bold;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.35);
             cursor: pointer;
-            border: 1px solid #f57f17;
-            transition: 0.1s;
+            border: 2px solid #f57f17;
         }
-        .city-node:active {
-            transform: scale(0.95);
-            background: #f57f17;
-        }
-
-        /* Заглушки для других экранов */
-        .placeholder-text {
-            text-align: center;
-            margin-top: 50px;
-            color: #795548;
-            font-style: italic;
+        .city-node.current {
+            background: #2e7d32;
+            border-color: #fff;
         }
 
-        /* Нижнее меню */
+        .build-card, .dynasty-card {
+            background: #fff;
+            border: 1px solid #d7ccc8;
+            border-left: 4px solid #b71c1c;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .dynasty-card.selected {
+            border-left-color: #2e7d32;
+            background: #f1f8e9;
+            border-color: #2e7d32;
+        }
+        .build-card h3, .dynasty-card h3 { margin: 0 0 4px 0; font-size: 14px; }
+        .build-card p, .dynasty-card p { margin: 0 0 8px 0; font-size: 12px; color: #5d4037; }
+        .build-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: bold; }
+
+        .rank-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 10px;
+            border-bottom: 1px solid #e0d4c3;
+            font-size: 13px;
+        }
+        .rank-row.me {
+            background: #fff8e1;
+            font-weight: bold;
+            border: 2px solid #f57f17;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background: #b71c1c;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            width: 100%;
+        }
+
         .nav-bar {
             background: #3e2723;
             display: flex;
             height: 60px;
             border-top: 3px solid #f57f17;
         }
-
         .nav-item {
             flex: 1;
             color: #d7ccc8;
@@ -179,165 +322,436 @@
             align-items: center;
             justify-content: center;
             font-size: 11px;
-            text-decoration: none;
             cursor: pointer;
             background: transparent;
             border: none;
-            transition: 0.2s;
         }
-
         .nav-item.active {
             color: #f57f17;
             background: rgba(255,255,255,0.05);
             font-weight: bold;
         }
-
-        .nav-icon {
-            font-size: 18px;
-            margin-bottom: 2px;
-        }
+        .nav-icon { font-size: 18px; margin-bottom: 2px; }
     </style>
 </head>
 <body>
 
-    <div class="game-window">
-        <!-- Шапка -->
-        <div class="header">
-            <h1>Купец-Молодец</h1>
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <strong>🎓 Демо / Проектор:</strong>
+            <button class="tool-btn" id="btn-mode-mobile" onclick="setLayoutMode('mobile')">Смартфон</button>
+            <button class="tool-btn" id="btn-mode-projector" onclick="setLayoutMode('projector')">Широкий экран</button>
         </div>
-
-        <!-- Текущий статус игрока -->
-        <div class="stats-bar">
-            <span id="player-capital">🪙 Капитал: 450 руб.</span>
-            <span>🏆 Гильдия: II</span>
-        </div>
-
-        <!-- ЭКРАН 1: ЯРМАРКА -->
-        <div id="screen-market" class="screen active-screen">
-            <div class="ledger-title">📜 Нижегородская Ярмарка</div>
-            
-            <table class="market-table">
-                <thead>
-                    <tr>
-                        <th>Товар</th>
-                        <th>Цена</th>
-                        <th>Тренд</th>
-                        <th>Купить</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>🌾 Зерно</td>
-                        <td>12 руб.</td>
-                        <td class="trend-down">▼ -15%</td>
-                        <td><button class="btn-trade" onclick="buyItem('Зерно', 12)">Торг</button></td>
-                    </tr>
-                    <tr>
-                        <td>🧵 Лён</td>
-                        <td>28 руб.</td>
-                        <td class="trend-up">▲ +8%</td>
-                        <td><button class="btn-trade" onclick="buyItem('Лён', 28)">Торг</button></td>
-                    </tr>
-                    <tr>
-                        <td>🍯 Мёд</td>
-                        <td>45 руб.</td>
-                        <td class="trend-up">▲ +22%</td>
-                        <td><button class="btn-trade" onclick="buyItem('Мёд', 45)">Торг</button></td>
-                    </tr>
-                    <tr>
-                        <td>🪵 Пушнина</td>
-                        <td>110 руб.</td>
-                        <td class="trend-down">▼ -4%</td>
-                        <td><button class="btn-trade" onclick="buyItem('Пушнина', 110)">Торг</button></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div style="background: #fff8e1; border-left: 4px solid #f57f17; padding: 10px; font-size: 12px; border-radius: 4px; margin-top: 15px;">
-                <strong>⚡ Событие: Весенняя распутица!</strong><br>
-                Дороги размыло, доставка товаров из Костромы усложнилась. Цены на лён растут!
-            </div>
-        </div>
-
-        <!-- ЭКРАН 2: КАРТА (Интерактивная) -->
-        <div id="screen-map" class="screen">
-            <div class="ledger-title">🗺️ Торговые Пути</div>
-            <div style="font-size: 13px; text-align: center;">Выберите город назначения для отправки обоза:</div>
-            
-            <div class="map-container">
-                <!-- Кнопки-метки, выставленные точно по центрам городов на картинке Gemini_Generated_Image_irzl64irzl64irzl.png -->
-                <div class="city-node" style="top: 14%; left: 72%;" onclick="selectCity('Кострома')">📍 Кострома</div>
-                <div class="city-node" style="top: 48%; left: 18%;" onclick="selectCity('Москва')">📍 Москва</div>
-                <div class="city-node" style="top: 54%; left: 76%;" onclick="selectCity('Нижний Новгород')">📍 Н. Новгород</div>
-            </div>
-        </div>
-
-        <!-- ЭКРАН 3: РАЗВИТИЕ -->
-        <div id="screen-build" class="screen">
-            <div class="ledger-title">🏗️ Развитие дела</div>
-            <p class="placeholder-text">Здесь вы сможете строить мануфактуры, открывать бесплатные школы и больницы для рабочих.</p>
-        </div>
-
-        <!-- ЭКРАН 4: РЕЙТИНГ -->
-        <div id="screen-rank" class="screen">
-            <div class="ledger-title">👥 Купеческий рейтинг</div>
-            <p class="placeholder-text">Таблица лидеров среди учеников вашего класса и всей школы.</p>
-        </div>
-
-        <!-- Нижняя навигация VK Mini Apps -->
-        <div class="nav-bar">
-            <button class="nav-item active" onclick="switchScreen('market', this)">
-                <span class="nav-icon">⚖️</span>
-                <span>Ярмарка</span>
-            </button>
-            <button class="nav-item" onclick="switchScreen('map', this)">
-                <span class="nav-icon">🗺️</span>
-                <span>Карта</span>
-            </button>
-            <button class="nav-item" onclick="switchScreen('build', this)">
-                <span class="nav-icon">🏗️</span>
-                <span>Развитие</span>
-            </button>
-            <button class="nav-item" onclick="switchScreen('rank', this)">
-                <span class="nav-icon">👥</span>
-                <span>Рейтинг</span>
-            </button>
+        <div class="toolbar-group">
+            <button class="tool-btn" onclick="changeZoom(-0.1)">A-</button>
+            <span id="zoom-label">100%</span>
+            <button class="tool-btn" onclick="changeZoom(0.1)">A+</button>
         </div>
     </div>
 
-    <!-- ЛОГИКА ИГРЫ (JAVASCRIPT) -->
-    <script>
-        // Начальный капитал игрока
-        let capital = 450;
+    <div class="stage" id="stage">
+        <div class="game-window">
+            <div class="header">
+                <h1>Купец-Молодец</h1>
+                <div class="header-sub" id="city-turn-label">г. Нижний Новгород • Ход 1 / 12 • Династия: Морозовы</div>
+            </div>
 
-        // 1. Функция переключения экранов
+            <div class="stats-bar">
+                <span id="player-capital">🪙 450 руб.</span>
+                <span id="player-rep">🤝 Реп: 10</span>
+                <span id="player-guild">🏆 III гильдия</span>
+            </div>
+
+            <div id="toast" class="toast"></div>
+
+            <!-- ЭКРАН 1: ЯРМАРКА -->
+            <div id="screen-market" class="screen active-screen">
+                <div class="ledger-title" id="market-title">📜 Ярмарка: Нижний Новгород</div>
+                <div>
+                    <table class="market-table">
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Цена</th>
+                                <th>Тренд</th>
+                                <th>Сделка</th>
+                            </tr>
+                        </thead>
+                        <tbody id="market-body"></tbody>
+                    </table>
+                </div>
+                <div>
+                    <div class="event-box" id="event-box"></div>
+                    <div class="cargo-box" id="cargo-box"></div>
+                </div>
+            </div>
+
+            <!-- ЭКРАН 2: КАРТА -->
+            <div id="screen-map" class="screen">
+                <div class="ledger-title">🗺️ Торговые Пути</div>
+                <div class="map-container">
+                    <div class="city-node" id="node-Кострома" style="top: 14%; left: 72%;" onclick="travelTo('Кострома')">📍 Кострома</div>
+                    <div class="city-node" id="node-Москва" style="top: 48%; left: 18%;" onclick="travelTo('Москва')">📍 Москва</div>
+                    <div class="city-node current" id="node-Нижний Новгород" style="top: 54%; left: 74%;" onclick="travelTo('Нижний Новгород')">📍 Н. Новгород</div>
+                </div>
+                <div class="cargo-box">
+                    <strong>Маршрут:</strong> проезд обоза — 25 руб. За каждый ход начисляется доход от артели и мануфактур, а цены на рынках меняются.
+                </div>
+            </div>
+
+            <!-- ЭКРАН 3: РАЗВИТИЕ И ДИНАСТИЯ -->
+            <div id="screen-build" class="screen">
+                <div class="ledger-title">🏗️ Династия, Артель и Развитие</div>
+                <div id="dynasty-list"></div>
+                <div id="build-list"></div>
+            </div>
+
+            <!-- ЭКРАН 4: РЕЙТИНГ -->
+            <div id="screen-rank" class="screen">
+                <div class="ledger-title">👥 Купеческий рейтинг</div>
+                <div id="rank-list"></div>
+                <div class="screen-wide">
+                    <button class="btn-primary" onclick="copyReport()">📋 Скопировать отчёт партии</button>
+                    <button class="btn-primary" style="background:#5d4037;" onclick="resetGame()">🔄 Начать новую партию</button>
+                </div>
+            </div>
+
+            <div class="nav-bar">
+                <button class="nav-item active" onclick="switchScreen('market', this)">
+                    <span class="nav-icon">⚖️</span>
+                    <span>Ярмарка</span>
+                </button>
+                <button class="nav-item" onclick="switchScreen('map', this)">
+                    <span class="nav-icon">🗺️</span>
+                    <span>Карта</span>
+                </button>
+                <button class="nav-item" onclick="switchScreen('build', this)">
+                    <span class="nav-icon">🏗️</span>
+                    <span>Развитие</span>
+                </button>
+                <button class="nav-item" onclick="switchScreen('rank', this)">
+                    <span class="nav-icon">👥</span>
+                    <span>Рейтинг</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MAX_TURNS = 12;
+        const MAX_CARGO = 15;
+        const TRAVEL_COST = 25;
+
+        const DYNASTIES = {
+            morozov: {
+                id: 'morozov',
+                name: 'Морозовы',
+                desc: 'Текстиль и деловая хватка: старт 540 ₽, репутация 10, +10 ₽ за каждый переезд.',
+                capital: 540,
+                rep: 10,
+                moveBonus: 10
+            },
+            tretyakov: {
+                id: 'tretyakov',
+                name: 'Третьяковы',
+                desc: 'Меценатство и доверие: старт 450 ₽, репутация 25, ×1.2 к очкам за репутацию.',
+                capital: 450,
+                rep: 25,
+                moveBonus: 0
+            },
+            mamontov: {
+                id: 'mamontov',
+                name: 'Мамонтовы',
+                desc: 'Баланс и созидание: старт 490 ₽, репутация 18, скидка 20 ₽ на постройки.',
+                capital: 490,
+                rep: 18,
+                moveBonus: 5
+            }
+        };
+
+        const GOODS = [
+            { id: 'grain', name: '🌾 Зерно', base: 12 },
+            { id: 'flax',  name: '🧵 Лён', base: 28 },
+            { id: 'honey', name: '🍯 Мёд', base: 45 },
+            { id: 'fur',   name: '🪵 Пушнина', base: 110 }
+        ];
+
+        const EVENTS = [
+            { title: 'Весенняя распутица', desc: 'Дороги размыло, лён подорожал!', mod: { flax: 1.35, grain: 0.9 } },
+            { title: 'Урожайный год', desc: 'Зерно в избытке — отличное время для закупки!', mod: { grain: 0.72, honey: 1.1 } },
+            { title: 'Московский бал', desc: 'Спрос на пушнину и мёд резко вырос!', mod: { fur: 1.28, honey: 1.25 } },
+            { title: 'Макарьевская ярмарка', desc: 'Цены на товары выгоднее для продажи!', mod: { grain: 1.15, flax: 1.15, honey: 1.15, fur: 1.1 } },
+            { title: 'Тихая торговля', desc: 'Рынок стабилен, можно спокойно планировать маршрут.', mod: {} }
+        ];
+
+        const UPGRADES = [
+            { id: 'artel', name: 'Купеческая артель', desc: 'Общая касса и взаимовыручка. +30 ₽/ход и +5 реп.', cost: 180, income: 30, rep: 5 },
+            { id: 'school', name: 'Школа для рабочих', desc: 'Просвещение и забота о людях. +15 репутации.', cost: 150, income: 0, rep: 15 },
+            { id: 'mill', name: 'Ткацкая мануфактура', desc: 'Стабильный доход каждый ход. +55 ₽/ход.', cost: 280, income: 55, rep: 4 },
+            { id: 'hospital', name: 'Больница при заводе', desc: 'Высокое доверие общества. +25 репутации.', cost: 240, income: 0, rep: 25 }
+        ];
+
+        let zoom = 1;
+        let state = createState('morozov');
+
+        function createState(dynastyId) {
+            const d = DYNASTIES[dynastyId] || DYNASTIES.morozov;
+            return {
+                dynastyId: d.id,
+                capital: d.capital,
+                reputation: d.rep,
+                turn: 1,
+                city: 'Нижний Новгород',
+                cargo: { grain: 0, flax: 0, honey: 0, fur: 0 },
+                ownedUpgrades: [],
+                prices: {},
+                trends: {},
+                currentEvent: EVENTS[0]
+            };
+        }
+
+        function setLayoutMode(mode) {
+            const isProjector = mode === 'projector';
+            document.body.classList.toggle('projector-mode', isProjector);
+            document.getElementById('btn-mode-mobile').classList.toggle('active', !isProjector);
+            document.getElementById('btn-mode-projector').classList.toggle('active', isProjector);
+        }
+
+        function changeZoom(delta) {
+            zoom = Math.min(1.3, Math.max(0.8, Number((zoom + delta).toFixed(2))));
+            document.getElementById('stage').style.transform = `scale(${zoom})`;
+            document.getElementById('zoom-label').innerText = `${Math.round(zoom * 100)}%`;
+        }
+
+        function showToast(text) {
+            const t = document.getElementById('toast');
+            t.innerText = text;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        function getTotalCargo() {
+            return Object.values(state.cargo).reduce((a, b) => a + b, 0);
+        }
+
+        function getCargoValue() {
+            return GOODS.reduce((sum, g) => sum + state.cargo[g.id] * (state.prices[g.id] || g.base), 0);
+        }
+
+        function getTotalScore() {
+            const repMult = state.dynastyId === 'tretyakov' ? 18 : 15;
+            return Math.round(state.capital + getCargoValue() + state.reputation * repMult);
+        }
+
+        function getGuildName() {
+            const score = getTotalScore();
+            if (score >= 1200) return '🏆 I гильдия';
+            if (score >= 750) return '🏆 II гильдия';
+            return '🏆 III гильдия';
+        }
+
+        function getUpgradeCost(u) {
+            return state.dynastyId === 'mamontov' ? Math.max(50, u.cost - 20) : u.cost;
+        }
+
+        function rollMarket() {
+            const ev = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+            state.currentEvent = ev;
+            GOODS.forEach(g => {
+                const cityBonus =
+                    (state.city === 'Кострома' && g.id === 'flax') ? 0.8 :
+                    (state.city === 'Москва' && g.id === 'fur') ? 1.2 :
+                    (state.city === 'Нижний Новгород' && g.id === 'honey') ? 0.88 : 1;
+                const randomFactor = 0.85 + Math.random() * 0.35;
+                const evMod = ev.mod[g.id] || 1;
+                const newPrice = Math.max(5, Math.round(g.base * cityBonus * randomFactor * evMod));
+                state.prices[g.id] = newPrice;
+                state.trends[g.id] = Math.round(((newPrice - g.base) / g.base) * 100);
+            });
+        }
+
+        function renderAll() {
+            const d = DYNASTIES[state.dynastyId];
+            document.getElementById('city-turn-label').innerText =
+                `г. ${state.city} • Ход ${state.turn} / ${MAX_TURNS} • Династия: ${d.name}`;
+            document.getElementById('player-capital').innerText = `🪙 ${state.capital} руб.`;
+            document.getElementById('player-rep').innerText = `🤝 Реп: ${state.reputation}`;
+            document.getElementById('player-guild').innerText = getGuildName();
+            document.getElementById('market-title').innerText = `📜 Ярмарка: ${state.city}`;
+
+            document.querySelectorAll('.city-node').forEach(el => el.classList.remove('current'));
+            const activeNode = document.getElementById('node-' + state.city);
+            if (activeNode) activeNode.classList.add('current');
+
+            document.getElementById('event-box').innerHTML =
+                `<strong>⚡ Событие: ${state.currentEvent.title}!</strong><br>${state.currentEvent.desc}`;
+
+            const body = document.getElementById('market-body');
+            body.innerHTML = '';
+            GOODS.forEach(g => {
+                const price = state.prices[g.id];
+                const trend = state.trends[g.id];
+                const trendClass = trend > 0 ? 'trend-up' : (trend < 0 ? 'trend-down' : 'trend-flat');
+                const trendText = trend > 0 ? `▲ +${trend}%` : (trend < 0 ? `▼ ${trend}%` : '— 0%');
+                const qty = state.cargo[g.id];
+                const canBuy = state.capital >= price && getTotalCargo() < MAX_CARGO;
+                const canSell = qty > 0;
+
+                body.innerHTML += `
+                    <tr>
+                        <td>${g.name}</td>
+                        <td><strong>${price} ₽</strong></td>
+                        <td class="${trendClass}">${trendText}</td>
+                        <td>
+                            <button class="btn-trade" ${canBuy ? '' : 'disabled'} onclick="buyItem('${g.id}')">+1</button>
+                            <button class="btn-trade btn-sell" ${canSell ? '' : 'disabled'} onclick="sellItem('${g.id}')">-1 (${qty})</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            const total = getTotalCargo();
+            const itemsList = GOODS.filter(g => state.cargo[g.id] > 0)
+                .map(g => `${g.name}: ${state.cargo[g.id]}`).join(', ');
+            document.getElementById('cargo-box').innerHTML =
+                `<strong>🧺 Обоз (${total} / ${MAX_CARGO} шт.):</strong> ${itemsList || 'пусто.'}`;
+
+            // Династии
+            const dynList = document.getElementById('dynasty-list');
+            dynList.innerHTML = Object.values(DYNASTIES).map(item => `
+                <div class="dynasty-card ${item.id === state.dynastyId ? 'selected' : ''}">
+                    <h3>${item.id === state.dynastyId ? '✅ ' : ''}Династия ${item.name}</h3>
+                    <p>${item.desc}</p>
+                    <button class="btn-trade" ${item.id === state.dynastyId ? 'disabled' : ''} onclick="selectDynasty('${item.id}')">
+                        ${item.id === state.dynastyId ? 'Выбрана' : 'Начать за династию'}
+                    </button>
+                </div>
+            `).join('');
+
+            // Постройки
+            const buildList = document.getElementById('build-list');
+            buildList.innerHTML = '';
+            UPGRADES.forEach(u => {
+                const cost = getUpgradeCost(u);
+                const owned = state.ownedUpgrades.includes(u.id);
+                const canAfford = state.capital >= cost;
+                buildList.innerHTML += `
+                    <div class="build-card">
+                        <h3>${owned ? '✅ ' : ''}${u.name}</h3>
+                        <p>${u.desc}</p>
+                        <div class="build-footer">
+                            <span>Цена: ${cost} руб.</span>
+                            <button class="btn-trade" ${owned || !canAfford ? 'disabled' : ''} onclick="buyUpgrade('${u.id}')">
+                                ${owned ? 'Построено' : 'Построить'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Рейтинг
+            const myScore = getTotalScore();
+            const board = [
+                { name: 'С. Морозов (династия)', score: 1150, me: false },
+                { name: 'П. Третьяков (меценат)', score: 920, me: false },
+                { name: 'С. Мамонтов (меценат)', score: 740, me: false },
+                { name: `Вы (${d.name})`, score: myScore, me: true }
+            ].sort((a, b) => b.score - a.score);
+
+            document.getElementById('rank-list').innerHTML = board.map((p, idx) => `
+                <div class="rank-row ${p.me ? 'me' : ''}">
+                    <span>${idx + 1}. ${p.name}</span>
+                    <span>${p.score} очк.</span>
+                </div>
+            `).join('') + `
+                <div class="cargo-box" style="margin-top:12px;">
+                    <strong>Итог:</strong> капитал (${state.capital} ₽) + товар (${getCargoValue()} ₽) + репутация (${state.reputation}).
+                </div>
+            `;
+        }
+
         function switchScreen(screenId, targetButton) {
-            document.querySelectorAll('.screen').forEach(screen => {
-                screen.classList.remove('active-screen');
-            });
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
             document.getElementById('screen-' + screenId).classList.add('active-screen');
-            document.querySelectorAll('.nav-item').forEach(btn => {
-                btn.classList.remove('active');
-            });
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
             targetButton.classList.add('active');
         }
 
-        // 2. Функция покупки товара
-        function buyItem(itemName, price) {
-            if (capital >= price) {
-                capital -= price;
-                document.getElementById('player-capital').innerText = `🪙 Капитал: ${capital} руб.`;
-                alert(`Вы успешно купили товар: ${itemName} за ${price} руб.!`);
-            } else {
-                alert("Не хватает купеческого капитала для сделки!");
-            }
+        function selectDynasty(dynastyId) {
+            state = createState(dynastyId);
+            rollMarket();
+            showToast(`Новая партия за династию ${DYNASTIES[dynastyId].name}!`);
+            renderAll();
         }
 
-        // 3. Функция выбора города на карте
-        function selectCity(cityName) {
-            alert(`Обоз успешно отправлен в город: ${cityName}. Ждите прибытия и изменения цен на ярмарке!`);
+        function buyItem(id) {
+            const price = state.prices[id];
+            if (state.capital < price) return showToast('Не хватает капитала!');
+            if (getTotalCargo() >= MAX_CARGO) return showToast('Обоз полон!');
+            state.capital -= price;
+            state.cargo[id]++;
+            renderAll();
         }
+
+        function sellItem(id) {
+            if (state.cargo[id] <= 0) return;
+            state.capital += state.prices[id];
+            state.cargo[id]--;
+            renderAll();
+        }
+
+        function buyUpgrade(id) {
+            const u = UPGRADES.find(x => x.id === id);
+            if (!u || state.ownedUpgrades.includes(id)) return;
+            const cost = getUpgradeCost(u);
+            if (state.capital < cost) return;
+            state.capital -= cost;
+            state.reputation += u.rep;
+            state.ownedUpgrades.push(id);
+            showToast(`Построено: ${u.name}!`);
+            renderAll();
+        }
+
+        function travelTo(cityName) {
+            if (cityName === state.city) return showToast(`Вы уже в городе ${cityName}`);
+            if (state.turn >= MAX_TURNS) return showToast('Партия завершена! Смотрите вкладку «Рейтинг».');
+            if (state.capital < TRAVEL_COST) return showToast(`Нужно ${TRAVEL_COST} руб. на проезд обоза!`);
+
+            const d = DYNASTIES[state.dynastyId];
+            state.capital -= TRAVEL_COST;
+            state.city = cityName;
+            state.turn++;
+
+            let passive = d.moveBonus || 0;
+            state.ownedUpgrades.forEach(uid => {
+                const u = UPGRADES.find(x => x.id === uid);
+                if (u) passive += u.income;
+            });
+            state.capital += passive;
+
+            rollMarket();
+            showToast(`Прибыли в ${cityName}! Начислено: +${passive} ₽`);
+            renderAll();
+            switchScreen('market', document.querySelectorAll('.nav-item')[0]);
+        }
+
+        function copyReport() {
+            const d = DYNASTIES[state.dynastyId];
+            const text = `Купец-молодец: Великий путь | Династия: ${d.name} | Город: ${state.city} | Ход: ${state.turn}/${MAX_TURNS} | Капитал: ${state.capital} руб. | Репутация: ${state.reputation} | Очки: ${getTotalScore()} (${getGuildName()})`;
+            navigator.clipboard.writeText(text).then(() => showToast('Отчёт скопирован!')).catch(() => alert(text));
+        }
+
+        function resetGame() {
+            selectDynasty(state.dynastyId);
+        }
+
+        if (window.innerWidth >= 820) {
+            setLayoutMode('projector');
+        } else {
+            setLayoutMode('mobile');
+        }
+        rollMarket();
+        renderAll();
     </script>
-
 </body>
 </html>
